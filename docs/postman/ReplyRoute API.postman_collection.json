@@ -1,0 +1,1397 @@
+{
+  "info": {
+    "_postman_id": "9f33b993-2219-4f2f-9f9f-replyroute-api",
+    "name": "ReplyRoute API",
+    "description": "Postman collection for the ReplyRoute Spring Boot API. Start with Auth > Login; the test script stores the JWT in the bearerToken collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": []
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": []
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "bearerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "inquiryId",
+      "value": "70000000-0000-0000-0000-000000000001",
+      "type": "string"
+    },
+    {
+      "key": "departmentId",
+      "value": "20000000-0000-0000-0000-000000000002",
+      "type": "string"
+    },
+    {
+      "key": "ownerUserId",
+      "value": "30000000-0000-0000-0000-000000000005",
+      "type": "string"
+    },
+    {
+      "key": "routingRuleId",
+      "value": "40000000-0000-0000-0000-000000000001",
+      "type": "string"
+    },
+    {
+      "key": "inquiryFormId",
+      "value": "50000000-0000-0000-0000-000000000001",
+      "type": "string"
+    },
+    {
+      "key": "integrationId",
+      "value": "60000000-0000-0000-0000-000000000001",
+      "type": "string"
+    },
+    {
+      "key": "formSlug",
+      "value": "hr-career",
+      "type": "string"
+    },
+    {
+      "key": "provider",
+      "value": "WEBSITE_FORM",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login - Super Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login succeeded', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('bearerToken', json.data.token);",
+                  "}",
+                  "if (json && json.data && json.data.user) {",
+                  "  pm.collectionVariables.set('currentUserId', json.data.user.id || '');",
+                  "  pm.collectionVariables.set('currentCompanyId', json.data.user.companyId || '');",
+                  "  if (json.data.user.departmentId) {",
+                  "    pm.collectionVariables.set('departmentId', json.data.user.departmentId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@replyroute.com\",\n  \"password\": \"demo123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login - HR Department Head",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login succeeded', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('bearerToken', json.data.token);",
+                  "}",
+                  "if (json && json.data && json.data.user && json.data.user.departmentId) {",
+                  "  pm.collectionVariables.set('departmentId', json.data.user.departmentId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hr.head@yeti.com\",\n  \"password\": \"demo123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login - HR Social Media Handler",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login succeeded', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('bearerToken', json.data.token);",
+                  "}",
+                  "if (json && json.data && json.data.user && json.data.user.departmentId) {",
+                  "  pm.collectionVariables.set('departmentId', json.data.user.departmentId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hr.user@yeti.com\",\n  \"password\": \"demo123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inquiries",
+      "item": [
+        {
+          "name": "List Inquiries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries?status=&priority=&channel=&departmentId=&assignedOwnerId=&search=&fromDate=&toDate=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "NEW, ASSIGNED, IN_PROGRESS, PENDING, RESOLVED, ESCALATED",
+                  "disabled": true
+                },
+                {
+                  "key": "priority",
+                  "value": "",
+                  "description": "LOW, MEDIUM, HIGH, URGENT",
+                  "disabled": true
+                },
+                {
+                  "key": "channel",
+                  "value": "",
+                  "description": "FACEBOOK, INSTAGRAM, WHATSAPP, WEBSITE_FORM, EMAIL, SMS, TELEGRAM, MANUAL",
+                  "disabled": true
+                },
+                {
+                  "key": "departmentId",
+                  "value": "{{departmentId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "assignedOwnerId",
+                  "value": "{{ownerUserId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "vacancy",
+                  "disabled": true
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2026-05-01T00:00:00Z",
+                  "disabled": true
+                },
+                {
+                  "key": "toDate",
+                  "value": "2026-05-31T23:59:59Z",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Inquiry",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/{{inquiryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries",
+                "{{inquiryId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Kabita Limbu\",\n  \"customerEmail\": \"kabita@example.com\",\n  \"customerPhone\": \"9851112233\",\n  \"customerCompanyName\": \"Example Pvt Ltd\",\n  \"message\": \"Do you have any vacancy for customer service officer? I want to send my CV.\",\n  \"channel\": \"MANUAL\",\n  \"category\": \"Vacancy / Career\",\n  \"sourcePage\": \"manual-entry\",\n  \"leadSource\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Inquiry Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/{{inquiryId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries",
+                "{{inquiryId}}",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Inquiry Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Called customer and requested additional details.\",\n  \"internal\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/{{inquiryId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries",
+                "{{inquiryId}}",
+                "notes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assign Inquiry Owner",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedOwnerId\": \"{{ownerUserId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/{{inquiryId}}/assign-owner",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries",
+                "{{inquiryId}}",
+                "assign-owner"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Override Inquiry Department",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedDepartmentId\": \"{{departmentId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/{{inquiryId}}/override-department",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries",
+                "{{inquiryId}}",
+                "override-department"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reply To Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Thank you for contacting Yeti Airlines. Our HR team will review your inquiry and respond soon.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/{{inquiryId}}/reply",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiries",
+                "{{inquiryId}}",
+                "reply"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Routing Rules",
+      "item": [
+        {
+          "name": "List Routing Rules",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/routing-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routing-rules"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Routing Rule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Career Inquiry Rule\",\n  \"description\": \"Routes job, CV, resume, internship, and career messages to HR.\",\n  \"keywords\": [\"vacancy\", \"job\", \"cv\", \"resume\", \"internship\", \"career\"],\n  \"targetDepartmentId\": \"{{departmentId}}\",\n  \"priority\": \"MEDIUM\",\n  \"active\": true,\n  \"sortOrder\": 20,\n  \"routingReason\": \"Message contains career-related keywords.\",\n  \"nextAction\": \"HR team should review candidate inquiry.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/routing-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routing-rules"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Routing Rule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Career Inquiry Rule\",\n  \"description\": \"Routes career inquiries to HR.\",\n  \"keywords\": [\"vacancy\", \"job\", \"cv\", \"resume\", \"internship\", \"career\"],\n  \"targetDepartmentId\": \"{{departmentId}}\",\n  \"priority\": \"MEDIUM\",\n  \"active\": true,\n  \"sortOrder\": 20,\n  \"routingReason\": \"Message contains career-related keywords.\",\n  \"nextAction\": \"HR team should review candidate inquiry.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/routing-rules/{{routingRuleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routing-rules",
+                "{{routingRuleId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle Routing Rule",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/routing-rules/{{routingRuleId}}/toggle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routing-rules",
+                "{{routingRuleId}}",
+                "toggle"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Routing Rule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/routing-rules/{{routingRuleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routing-rules",
+                "{{routingRuleId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inquiry Forms",
+      "item": [
+        {
+          "name": "List Inquiry Forms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiry-forms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiry-forms"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Inquiry Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"HR Career Inquiry\",\n  \"slug\": \"hr-career-new\",\n  \"description\": \"For vacancies, CVs, internships, and career follow-ups.\",\n  \"departmentId\": \"{{departmentId}}\",\n  \"inquiryType\": \"Vacancy / Career\",\n  \"status\": \"PUBLISHED\",\n  \"fields\": \"[{\\\"label\\\":\\\"Full Name\\\",\\\"name\\\":\\\"customerName\\\",\\\"type\\\":\\\"text\\\",\\\"required\\\":true},{\\\"label\\\":\\\"Email\\\",\\\"name\\\":\\\"customerEmail\\\",\\\"type\\\":\\\"email\\\",\\\"required\\\":true},{\\\"label\\\":\\\"Message\\\",\\\"name\\\":\\\"message\\\",\\\"type\\\":\\\"textarea\\\",\\\"required\\\":true}]\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiry-forms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiry-forms"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Inquiry Form",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated HR Career Inquiry\",\n  \"slug\": \"hr-career\",\n  \"description\": \"For vacancies, CVs, internships, and career follow-ups.\",\n  \"departmentId\": \"{{departmentId}}\",\n  \"inquiryType\": \"Vacancy / Career\",\n  \"status\": \"PUBLISHED\",\n  \"fields\": \"[{\\\"label\\\":\\\"Full Name\\\",\\\"name\\\":\\\"customerName\\\",\\\"type\\\":\\\"text\\\",\\\"required\\\":true},{\\\"label\\\":\\\"Email\\\",\\\"name\\\":\\\"customerEmail\\\",\\\"type\\\":\\\"email\\\",\\\"required\\\":true},{\\\"label\\\":\\\"Message\\\",\\\"name\\\":\\\"message\\\",\\\"type\\\":\\\"textarea\\\",\\\"required\\\":true}]\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiry-forms/{{inquiryFormId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiry-forms",
+                "{{inquiryFormId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Publish Inquiry Form",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiry-forms/{{inquiryFormId}}/publish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiry-forms",
+                "{{inquiryFormId}}",
+                "publish"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unpublish Inquiry Form",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiry-forms/{{inquiryFormId}}/unpublish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiry-forms",
+                "{{inquiryFormId}}",
+                "unpublish"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Inquiry Form",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiry-forms/{{inquiryFormId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inquiry-forms",
+                "{{inquiryFormId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Forms",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "Get Public Form By Slug",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/public/forms/{{formSlug}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "public",
+                "forms",
+                "{{formSlug}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit Public Form",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fields\": {\n    \"inquiryType\": \"Vacancy / Career\"\n  },\n  \"customerName\": \"Public Visitor\",\n  \"customerEmail\": \"visitor@example.com\",\n  \"customerPhone\": \"9800000000\",\n  \"customerCompanyName\": \"Visitor Company\",\n  \"message\": \"Do you have any vacancy? I want to send my CV.\",\n  \"priority\": \"MEDIUM\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/public/forms/{{formSlug}}/submit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "public",
+                "forms",
+                "{{formSlug}}",
+                "submit"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "List Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "departments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Training\",\n  \"description\": \"Training and internal learning inquiries.\",\n  \"slaMinutes\": 240,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "departments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"HR\",\n  \"description\": \"Recruitment, career, vacancy, CV, and internship inquiries.\",\n  \"slaMinutes\": 480,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{departmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "departments",
+                "{{departmentId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle Department",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/{{departmentId}}/toggle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "departments",
+                "{{departmentId}}",
+                "toggle"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users / Team",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"New HR Handler\",\n  \"email\": \"new.hr.handler@yeti.com\",\n  \"password\": \"demo123\",\n  \"role\": \"SOCIAL_MEDIA_HANDLER\",\n  \"departmentId\": \"{{departmentId}}\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Updated HR Handler\",\n  \"email\": \"updated.hr.handler@yeti.com\",\n  \"password\": \"demo123\",\n  \"role\": \"SOCIAL_MEDIA_HANDLER\",\n  \"departmentId\": \"{{departmentId}}\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{ownerUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{ownerUserId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle User",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{ownerUserId}}/toggle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{ownerUserId}}",
+                "toggle"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "dashboard"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Inquiries By Channel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/inquiries-by-channel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "inquiries-by-channel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Inquiries By Department",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/inquiries-by-department",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "inquiries-by-department"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Weekly Volume",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/weekly-volume",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "weekly-volume"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Response Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/response-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "response-status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Team Performance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/team-performance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics",
+                "team-performance"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "item": [
+        {
+          "name": "List Integrations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/integrations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integrations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Connect Placeholder",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/integrations/{{provider}}/connect-placeholder",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integrations",
+                "{{provider}}",
+                "connect-placeholder"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Disconnect Integration",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/integrations/{{integrationId}}/disconnect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "integrations",
+                "{{integrationId}}",
+                "disconnect"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "Verify Meta Webhook",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/meta?hub.mode=subscribe&hub.verify_token=replyroute-dev-verify-token&hub.challenge=12345",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "meta"
+              ],
+              "query": [
+                {
+                  "key": "hub.mode",
+                  "value": "subscribe"
+                },
+                {
+                  "key": "hub.verify_token",
+                  "value": "replyroute-dev-verify-token"
+                },
+                {
+                  "key": "hub.challenge",
+                  "value": "12345"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Meta Webhook Payload",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object\": \"page\",\n  \"entry\": [\n    {\n      \"id\": \"page-123\",\n      \"messaging\": [\n        {\n          \"sender\": { \"id\": \"customer-123\" },\n          \"recipient\": { \"id\": \"page-123\" },\n          \"message\": {\n            \"mid\": \"mid-123\",\n            \"text\": \"I want to complain about delayed response from your support team.\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/meta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "meta"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verify WhatsApp Webhook",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/whatsapp?hub.mode=subscribe&hub.verify_token=replyroute-dev-verify-token&hub.challenge=12345",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "whatsapp"
+              ],
+              "query": [
+                {
+                  "key": "hub.mode",
+                  "value": "subscribe"
+                },
+                {
+                  "key": "hub.verify_token",
+                  "value": "replyroute-dev-verify-token"
+                },
+                {
+                  "key": "hub.challenge",
+                  "value": "12345"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "WhatsApp Webhook Payload",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entry\": [\n    {\n      \"changes\": [\n        {\n          \"value\": {\n            \"metadata\": { \"phone_number_id\": \"phone-number-id\" },\n            \"messages\": [\n              {\n                \"id\": \"wamid-123\",\n                \"from\": \"9779800000000\",\n                \"text\": { \"body\": \"My payment was deducted but my ticket is not confirmed.\" }\n              }\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/whatsapp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "whatsapp"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Email Webhook Payload",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"candidate@example.com\",\n  \"fromName\": \"Candidate Name\",\n  \"subject\": \"Career inquiry\",\n  \"text\": \"Do you have any vacancy for customer service officer? I want to send my CV.\",\n  \"messageId\": \"email-message-123\",\n  \"conversationId\": \"email-thread-123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "email"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenAPI / Swagger",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "OpenAPI JSON",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/api-docs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v3",
+                "api-docs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Swagger UI",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger-ui.html",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger-ui.html"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
